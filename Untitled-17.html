@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TẾT TRUNG THU - ĐOÀN VIÊN CÙNG GIA ĐÌNH TỔ 2 </title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@300;400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020; /* deep night */
+      --mid:#2b2340; /* dark purple */
+      --accent:#ffb74d; /* moon/lantern warm */
+      --accent-2:#ff7043; /* warm red-orange */
+      --card:#1a1630; /* card dark */
+      --glass: rgba(255,255,255,0.04);
+      --soft: rgba(255,255,255,0.06);
+      --text:#f6f3ee;
+      --muted:#cfc7c0;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:'Nunito',system-ui,Segoe UI,Roboto,Helvetica,Arial;
+      background: radial-gradient(ellipse at 30% 10%, rgba(255,215,120,0.04) 0%, transparent 15%), linear-gradient(180deg,var(--bg) 0%, var(--mid) 70%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+      padding:32px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+    }
+
+    /* Sky area with stars */
+    .sky{
+      width:100%;
+      max-width:1200px;
+      border-radius:20px;
+      position:relative;
+      padding:28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      overflow:hidden;
+      backdrop-filter: blur(6px);
+    }
+
+    /* twinkling stars (pure CSS) */
+    .starfield{
+      position:absolute;inset:0;pointer-events:none;z-index:0;
+      background-image: radial-gradient(#fff 0.6px, transparent 0), radial-gradient(#fff 0.6px, transparent 0), radial-gradient(#fff 0.6px, transparent 0);
+      background-size: 120px 120px, 90px 90px, 210px 210px;
+      background-position: 10px 20px, 40px 80px, 120px 40px;
+      opacity:0.6;
+      animation: twinkle 6s linear infinite;
+      mix-blend-mode:screen;
+      filter: drop-shadow(0 0 6px rgba(255,250,220,0.06));
+    }
+    @keyframes twinkle{
+      0%{opacity:0.45;transform:scale(1)}
+      50%{opacity:0.9;transform:scale(1.02)}
+      100%{opacity:0.45;transform:scale(1)}
+    }
+
+    /* moon */
+    .moon{
+      position:absolute;right:8%;top:4%;width:150px;height:150px;border-radius:50%;z-index:2;display:flex;align-items:center;justify-content:center;
+      background: radial-gradient(circle at 30% 25%, #fff 0%, #fff7d6 18%, #ffeaa7 30%, rgba(255,215,120,0.85) 60%, rgba(255,215,120,0.6) 100%);
+      box-shadow: 0 0 40px rgba(255,220,110,0.25), inset -6px -6px 18px rgba(0,0,0,0.12);
+      border:4px solid rgba(255,255,255,0.06);
+      transform:translateZ(0);
+    }
+    .moon::after{content:'';position:absolute;left:18%;top:22%;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,0.04);}
+
+    /* lanterns (SVG) */
+    .lanterns{
+      position:absolute;left:3%;top:6%;z-index:3;display:flex;flex-direction:column;gap:12px;transform:translateZ(0);
+    }
+    .lantern{width:48px;height:88px;opacity:0.98;transform-origin:center top;animation: sway 4s ease-in-out infinite;}
+    .lantern:nth-child(2){animation-delay:0.6s}
+    .lantern:nth-child(3){animation-delay:1.2s}
+    @keyframes sway{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(4px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
+
+    /* Header */
+    header{
+      position:relative;z-index:4;display:flex;align-items:center;gap:18px;margin-bottom:18px;padding:6px 12px;
+    }
+    .badge{
+      background:linear-gradient(180deg,var(--accent),var(--accent-2));padding:10px 16px;border-radius:999px;font-weight:800;color:#22110b;box-shadow:0 6px 18px rgba(255,120,60,0.14);
+      font-family:'Great Vibes', serif;font-size:28px;letter-spacing:0.6px;
+    }
+    h1{font-family:'Great Vibes',serif;font-size:40px;margin:0;color:var(--text);text-shadow:0 6px 18px rgba(0,0,0,0.5)}
+    .subtitle{color:var(--muted);font-size:14px}
+
+    /* Layout main */
+    main{position:relative;z-index:4;display:grid;grid-template-columns: 1fr;gap:20px}
+
+    /* About/Banner */
+    .banner{
+      display:flex;gap:18px;align-items:center;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02);
+      box-shadow:0 6px 20px rgba(5,8,20,0.5);
+    }
+    .avatar{
+      width:92px;height:92px;border-radius:12px;background:linear-gradient(180deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#3a1705;font-family:'Great Vibes';font-size:20px;box-shadow:0 6px 16px rgba(255,140,60,0.12);
+    }
+    .about-text{flex:1}
+    .about-text h2{margin:0;font-size:20px}
+    .about-text p{margin:8px 0 0;color:var(--muted);line-height:1.5}
+
+    /* Cards grid */
+    .cards{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);
+      display:flex;gap:12px;align-items:flex-start;transition:transform .28s cubic-bezier(.2,.9,.25,1),box-shadow .28s;
+      box-shadow:0 6px 18px rgba(3,6,20,0.45);
+    }
+    .card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 18px 40px rgba(0,0,0,0.55)}
+    .card .icon{width:74px;height:74px;border-radius:10px;flex-shrink:0;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;font-size:26px}
+    .card h3{margin:0;font-size:18px}
+    .card p{margin:8px 0 0;color:var(--muted);font-size:14px}
+
+    /* make cards appear like a lantern chain on wide screens */
+    .lantern-chain{display:flex;gap:12px;align-items:center}
+    .lantern-chain .card{flex:1}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px;padding:12px 16px;text-align:center;border-top:1px dashed rgba(255,255,255,0.02)}
+
+    /* Responsive */
+    @media (min-width:880px){
+      main{grid-template-columns:1fr}
+      .cards{grid-template-columns:repeat(3,1fr)}
+      .sky{padding:36px}
+      .moon{width:190px;height:190px}
+    }
+    @media (min-width:1100px){
+      .sky{max-width:1400px}
+      .cards{grid-template-columns:repeat(5,1fr)}
+    }
+
+    /* small screens */
+    @media (max-width:460px){
+      body{padding:14px}
+      h1{font-size:30px}
+      .cards{grid-template-columns:1fr}
+      .lanterns{display:none}
+      .moon{right:4%;top:6%;width:110px;height:110px}
+    }
+
+    /* small decorative stickers */
+    .sticker{width:36px;height:36px;border-radius:8px;background:var(--glass);display:inline-flex;align-items:center;justify-content:center;font-size:18px}
+
+  </style>
+</head>
+<body>
+  <div class="sky" role="main">
+
+    <div class="starfield" aria-hidden="true"></div>
+
+    <!-- decorative lanterns (left) -->
+    <div class="lanterns" aria-hidden="true">
+      <!-- simple SVG lanterns -->
+      <svg class="lantern" viewBox="0 0 64 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd08b"/><stop offset="1" stop-color="#ff6d41"/></linearGradient>
+        </defs>
+        <rect x="8" y="8" width="48" height="80" rx="12" fill="url(#g1)" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
+        <path d="M16 92c8 10 32 10 40 0" fill="none" stroke="#3a1705" stroke-width="2" stroke-linecap="round"/>
+        <rect x="28" y="4" width="8" height="8" rx="3" fill="#3a1705"/>
+      </svg>
+
+      <svg class="lantern" viewBox="0 0 64 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff2c7"/><stop offset="1" stop-color="#ff8c5a"/></linearGradient>
+        </defs>
+        <rect x="8" y="8" width="48" height="80" rx="12" fill="url(#g2)" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
+        <path d="M16 92c8 10 32 10 40 0" fill="none" stroke="#3a1705" stroke-width="2" stroke-linecap="round"/>
+        <rect x="28" y="4" width="8" height="8" rx="3" fill="#3a1705"/>
+      </svg>
+
+      <svg class="lantern" viewBox="0 0 64 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd89b"/><stop offset="1" stop-color="#ff5e6a"/></linearGradient>
+        </defs>
+        <rect x="8" y="8" width="48" height="80" rx="12" fill="url(#g3)" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
+        <path d="M16 92c8 10 32 10 40 0" fill="none" stroke="#3a1705" stroke-width="2" stroke-linecap="round"/>
+        <rect x="28" y="4" width="8" height="8" rx="3" fill="#3a1705"/>
+      </svg>
+    </div>
+
+    <!-- moon -->
+    <div class="moon" aria-hidden="true" title="Ánh trăng tròn"></div>
+
+    <header>
+      <div class="badge">ĐOÀN VIÊN</div>
+      <div>
+        <h1>TẾT TRUNG THU</h1>
+        <div class="subtitle">Ánh trăng tròn, niềm vui đoàn viên</div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Banner / About -->
+      <section class="banner" aria-label="Giới thiệu">
+        <div class="avatar">T</div>
+        <div class="about-text">
+          <h2>Lời chúc từ THUYẾT BẢO[BAOIOT]</h2>
+          <p>Trung thu là dịp để chúng ta quay quần, thắp đèn, cùng chia sẻ những lời chúc tốt lành. Chúc cả nhóm một mùa Trung thu ấm áp, đoàn viên và đầy kỉ niệm tươi đẹp, cảm ơn các bạn vì đã gắn bó vs mình!.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+          <div class="sticker" title="Thỏ ngọc">🐇</div>
+          <div class="sticker" title="Bánh Trung thu">🥮</div>
+        </div>
+      </section>
+
+      <!-- Cards area -->
+      <section aria-label="Lời chúc" class="cards">
+        <!-- 10 sample cards -->
+        <article class="card" id="card-1">
+          <div class="icon">🐰</div>
+          <div>
+            <h3>TRÚC MUỘI</h3>
+            <p class="wish">(Chúc bạn luôn xinh đẹp, học giỏi và khỏe mạnh, luôn mạnh mẽ để quản lý tổ nhé!)</p>
+          </div>
+        </article>
+
+        <article class="card" id="card-2">
+          <div class="icon">🥮</div>
+          <div>
+            <h3>Trinh thư</h3>
+            <p class="wish">(chúc bạn luôn học giỏi, hoàn thành tốt nhiệm vụ của mình được giao!)</p>
+          </div>
+        </article>
+
+        <article class="card" id="card-3">
+          <div class="icon">🌕</div>
+          <div>
+            <h3>mỹ thanh </h3>
+            <p class="wish">(chúc bạn luôn giữ dc phong thái của mình, luôn vui tươi và học giỏi)</p>
+          </div>
+        </article>
+
+        <article class="card" id="card-4">
+          <div class="icon">🧧</div>
+          <div>
+            <h3>Gia mỹ</h3>
+            <p class="wish">(Luôn học giỏi nhé, mạnh khỏe và luôn xinh như vậy nhé!)</p>
+          </div>
+        </article>
+
+        <article class="card" id="card-5">
+          <div class="icon">🦊</div>
+          <div>
+            <h3>chí công</h3>
+            <p class="wish">(chúc bro luôn vui tươi nhé, và đừng quên làm thật nhiều trò cho tổ nhé=])</p>
+          </div>
+        </article>
+
+        <article class="card" id="card-6">
+          <div class="icon">🎐</div>
+          <div>
+            <h3>yến ngọc</h3>
+            <p class="wish">(tôi cx ko biết nên nói j, nhưng tôi chúc bạn 1 mùa trung thu vui vẻ!)</p>
+          </div>
+        </article>
+
+        <article class="card" id="card-7">
+          <div class="icon">🪔</div>
+          <div>
+            <h3>Bé ngoan</h3>
+            <p class="wish">(Chúc bạn luôn xinh đẹp, học giỏi, hoàn thành tốt công việc dc giao, mạnh khỏe, và luôn tươi cười mỗi ngày, vì cười bạn đẹp hơn đấy!)</p>
+          </div>
+        </article>
+
+        <article class="card" id="card-8">
+          <div class="icon">🌟</div>
+          <div>
+            <h3>cẩm tú</h3>
+            <p class="wish">(tôi cx ko biết nói j luôn, nhưng mong bạn luôn học giỏi và gắn bó vs tổ nhé)</p>
+          </div>
+        </article>
+
+        <article class="card" id="card-9">
+          <div class="icon">👩‍🚀</div>
+          <div>
+            <h3>cẩm ly</h3>
+            <p class="wish">(chúc bạn luôn vui tươi và học thật giỏi nhé!)</p>
+          </div>
+        </article>
+
+        <article class="card" id="card-10">
+          <div class="icon">🧑‍🤝‍🧑</div>
+          <div>
+            <h3>nguyên</h3>
+            <p class="wish">(chúc bạn thật vui trong thế giới đầy màu sắc của bạn, thật vui và học giỏi nhé!)</p>
+          </div>
+        </article>
+
+      </section>
+
+      <footer>© <span id="year"></span> TẾT TRUNG THU - ĐOÀN VIÊN · Tổ 2 &amp; đoàn kết </footer>
+    </main>
+
+  </div>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple JS to make minor twinkle randomness and hover subtle animation for stars
+    (function(){
+      const star = document.querySelector('.starfield');
+      // create layered twinkle by changing background-position slightly
+      let t=0;
+      function loop(){
+        t+=0.005;
+        star.style.backgroundPosition = `${10 + Math.sin(t*2.1)*8}px ${20 + Math.cos(t*1.7)*8}px, ${40 + Math.cos(t*2.3)*12}px ${80 + Math.sin(t*2.9)*10}px, ${120 + Math.sin(t*1.9)*6}px ${40 + Math.cos(t*2.5)*6}px`;
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    // Example: allow filling wishes quickly (for demo only)
+    // Double-click a card to edit its wish in-place
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('dblclick', ()=>{
+        const p = card.querySelector('.wish');
+        const current = p.textContent.replace('(Lời chúc sẽ được điền vào đây)','').trim();
+        const txt = prompt('Nhập lời chúc cho ' + card.querySelector('h3').textContent, current || 'Chúc bạn Trung thu vui vẻ!');
+        if(txt!=null){ p.textContent = txt; }
+      });
+    });
+
+  </script>
+</body>
+</html>
